@@ -39,6 +39,13 @@
   </section>
 
   <section>
+    <h3>5. Selected activities by ID</h3>
+    <p>Expect: only the listed activities, in the order given (82149, 81527, 79414), priced in AUD. <code>data-activity-ids</code> wins over city, country and limit. An ID that is unknown, not sold or has no price is left out, never shown at 0. Each entry is <code>vendor:id</code>, e.g. <code>klook:12089</code>.</p>
+    <div data-travlr-activities data-activity-ids="klook:82149,klook:81527,klook:79414" data-currency="AUD"
+         data-title="Selected experiences" data-description="Hand-picked activities chosen by ID."></div>
+  </section>
+
+  <section>
     <h3>Loader script (paste once per page)</h3>
     <pre class="embed-code">&lt;script async src="https://static.freya.travlr.com/widgets/loader.js" data-key="***"&gt;&lt;/script&gt;</pre>
   </section>
