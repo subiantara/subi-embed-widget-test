@@ -14,33 +14,40 @@
   <p>The list only shows when <b>Embeddable widgets → Activities list</b> is switched on for the storefront in staging Platform.Admin.</p>
 
   <section>
-    <h3>1. Select by ID</h3>
-    <p>Expect: only the listed activities, in the order given (82149, 81527, 79414), priced in AUD. <code>data-activity-ids</code> wins over city, country and limit. An ID that is unknown, not sold or has no price is left out, never shown at 0. Each entry is <code>vendor:id</code>, e.g. <code>klook:12089</code>.</p>
-    <div data-travlr-activities data-activity-ids="klook:82149,klook:81527,klook:79414" data-currency="AUD"
+    <h3>1. Select by ID (set A)</h3>
+    <p>Expect: only the listed activities, in the order given (11366, 1228, 72176, 82452), priced in AUD. <code>data-activity-ids</code> wins over city, country and limit. An ID that is unknown, not sold or has no price is left out, never shown at 0. Each entry is <code>vendor:id</code>, e.g. <code>klook:12089</code>.</p>
+    <div data-travlr-activities data-activity-ids="klook:11366,klook:1228,klook:72176,klook:82452" data-currency="AUD"
          data-title="Selected experiences" data-description="Hand-picked activities chosen by ID."></div>
   </section>
 
   <section>
-    <h3>2. Select by destination</h3>
+    <h3>2. Select by ID (set B)</h3>
+    <p>Expect: only the listed activities, in the order given (71171, 1228, 72176, 71015, 82452, 41941), priced in AUD. Any ID that is unknown, not sold or has no price is left out.</p>
+    <div data-travlr-activities data-activity-ids="klook:71171,klook:1228,klook:72176,klook:71015,klook:82452,klook:41941" data-currency="AUD"
+         data-title="More selected experiences" data-description="A second hand-picked set chosen by ID."></div>
+  </section>
+
+  <section>
+    <h3>3. Select by destination</h3>
     <p>Expect: up to 4 activities in the storefront currency, under the title and description set in Admin (none while those fields are empty). Cards link to the activity detail page on the storefront.</p>
     <div data-travlr-activities data-city="thailand" data-country="thailand" data-currency="AUD" data-limit="4"></div>
   </section>
 
   <section>
-    <h3>3. Overrides from the page</h3>
+    <h3>4. Overrides from the page</h3>
     <p>Expect: up to 8 Sydney activities in GBP, the title and description below, and a carousel with arrows in the header. Card links carry <code>?currency=USD</code>.</p>
     <div data-travlr-activities data-city="hong kong" data-country="hong kong" data-currency="GBP" data-limit="8"
          data-title="Things to do in Sydney" data-description="Hand-picked experiences around the harbour city."></div>
   </section>
 
   <section>
-    <h3>4. Fallbacks</h3>
+    <h3>5. Fallbacks</h3>
     <p>Expect: <code>IDR</code> is not sold, so prices fall back to the storefront currency. <code>data-limit="99"</code> caps at 12. The empty <code>data-title</code> and <code>data-description</code> hide the heading.</p>
     <div data-travlr-activities data-city="thailand" data-country="thailand" data-currency="IDR" data-limit="99" data-title="" data-description=""></div>
   </section>
 
   <section>
-    <h3>5. Empty state</h3>
+    <h3>6. Empty state</h3>
     <p>Expect: the agreed "no activities" message, not an error and not a blank box.</p>
     <div data-travlr-activities data-city="Nowhereville" data-country="Atlantis"></div>
   </section>
