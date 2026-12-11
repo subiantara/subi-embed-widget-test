@@ -14,26 +14,40 @@
   <p>The list only shows when <b>Embeddable widgets → Activities list</b> is switched on for the storefront in production Platform.Admin.</p>
 
   <section>
-    <h3>1. Default snippet</h3>
+    <h3>1. Select by ID (more than 4)</h3>
+    <p>Expect: only the 6 listed activities, in the order given (357, 10538, 365, 187815, 92826, 16870), priced in AUD, with carousel arrows in the header because there are more cards than fit. <code>data-activity-ids</code> wins over city, country and limit. An ID that is unknown, not sold or has no price is left out, never shown at 0. Each entry is <code>vendor:id</code>, e.g. <code>klook:357</code>.</p>
+    <div data-travlr-activities data-activity-ids="klook:357,klook:10538,klook:365,klook:187815,klook:92826,klook:16870" data-currency="AUD"
+         data-title="Selected experiences" data-description="Hand-picked activities chosen by ID."></div>
+  </section>
+
+  <section>
+    <h3>2. Select by ID (less than 4)</h3>
+    <p>Expect: only the 3 listed activities, in the order given (3021, 122165, 3965), priced in AUD. The row shows just these 3 cards, with no empty placeholders. Any ID that is unknown, not sold or has no price is left out.</p>
+    <div data-travlr-activities data-activity-ids="klook:3021,klook:122165,klook:3965" data-currency="AUD"
+         data-title="A short selection" data-description="Three activities chosen by ID."></div>
+  </section>
+
+  <section>
+    <h3>3. Select by destination</h3>
     <p>Expect: up to 4 Bangkok activities in the storefront currency, under the title and description set in Admin (none while those fields are empty). Cards link to the activity detail page on the storefront.</p>
     <div data-travlr-activities data-city="Bangkok" data-country="Thailand" data-limit="4"></div>
   </section>
 
   <section>
-    <h3>2. Overrides from the page</h3>
+    <h3>4. Overrides from the page</h3>
     <p>Expect: up to 8 Sydney activities in USD, the title and description below, and a carousel with arrows in the header. Card links carry <code>?currency=USD</code>.</p>
     <div data-travlr-activities data-city="Sydney" data-country="Australia" data-currency="USD" data-limit="8"
          data-title="Things to do in Sydney" data-description="Hand-picked experiences around the harbour city."></div>
   </section>
 
   <section>
-    <h3>3. Fallbacks</h3>
+    <h3>5. Fallbacks</h3>
     <p>Expect: <code>ABC</code> is invalid, so prices fall back to the storefront currency. <code>data-limit="99"</code> caps at 12. The empty <code>data-title</code> and <code>data-description</code> hide the heading.</p>
     <div data-travlr-activities data-city="Bangkok" data-country="Thailand" data-currency="ABC" data-limit="99" data-title="" data-description=""></div>
   </section>
 
   <section>
-    <h3>4. Empty state</h3>
+    <h3>6. Empty state</h3>
     <p>Expect: the agreed "no activities" message, not an error and not a blank box.</p>
     <div data-travlr-activities data-city="Nowhereville" data-country="Atlantis"></div>
   </section>
